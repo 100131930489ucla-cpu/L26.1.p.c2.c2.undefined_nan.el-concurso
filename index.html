@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Concurso - HTML Plano</title>
+</head>
+
+<body>
+
+  <section id="concurso">
+    <h2>Concurso de Aspirantes</h2>
+    <button id="concurso_btNuevoAspirante">Nuevo Aspirante</button>
+    <hr>
+    <div>
+      Puntaje Mayor: <span id="concurso_lblPuntajeMayor">0</span>
+    </div>
+    <div>
+      Aspirante Contratado: <span id="concurso_lblAspiranteMayor">N/A</span>
+    </div>
+    <div>
+      Total de Puntos SubTotal: <span id="concurso_lblSubTotal">N/A</span>
+    </div>
+    <div>
+      Promedio de Puntos SubTotales: <span id="concurso_lblPromedioSubtotales">N/A</span>
+    </div>
+    <div>
+      Promedio de Edades: <span id="concurso_lblPromedioEdades">0,00</span>
+    </div>
+      <div>
+        <fieldset>
+    <legend>Listado de Aspirantes</legend>
+    <div id="concurso_lblListado"></div>
+</fieldset>
+      </div>
+  </section>
+
+  <section id="aspirante" hidden style="margin-top: 20px; border: 1px solid #ccc; padding: 15px; width: 300px;">
+    <h5>Procesar Aspirante</h5>
+    <div>
+      <label>Nombre:
+        <input type="text" id="aspirante_inNombre" placeholder="Nombre del aspirante">
+      </label>
+    </div>
+    <div>
+      <label>Apellido:
+        <input type="text" id="aspirante_inApellido" placeholder="Apellido del aspirante">
+      </label>
+    </div>
+    <div>
+      <label>Cédula:
+        <input type="number" id="aspirante_inCedula" placeholder="Ej: 25123456">
+      </label>
+    </div>
+    <div>
+      <label>Sexo:
+        <input type="text" id="aspirante_inSexo" placeholder="M/F">
+      </label>
+    </div>
+    <div>
+      <label>Fecha de Nacimiento:
+        <input type="date" id="aspirante_infechaNac">
+      </label>
+    </div>
+    <div>
+      <label>Puntos Índice Académico (0-25):
+        <input type="number" id="aspirante_inpuntosIA" placeholder="Ej: 20">
+      </label>
+    </div>
+    <div>
+      <label>Puntos Preparador (0-15):
+        <input type="number" id="aspirante_inpuntosPrep" placeholder="Ej: 10">
+      </label>
+    </div>
+    <div>
+      <label>Puntos Diplomas (0-10):
+        <input type="number" id="aspirante_inPuntosDiplomas" placeholder="Ej: 5">
+      </label>
+    </div>
+    <br>
+    <button id="aspirante_btCancelar">Cancelar</button>
+    <button id="aspirante_btAceptar">Aceptar</button>
+  </section>
+
+  <script type="module">
+    import Cl_cConcurso from "./dist/controllers/Cl_cConcurso.js";
+    import Cl_cAspirante from "./dist/controllers/Cl_cAspirante.js";
+
+    // Importamos las vistas
+    import Cl_vConcurso from "./dist/views/Cl_vConcurso.js";
+    import Cl_vAspirante from "./dist/views/Cl_vAspirante.js";
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Instanciamos las vistas
+      const vistaConcurso = new Cl_vConcurso();
+      const vistaAspirante = new Cl_vAspirante();
+
+      // 2. Inyectamos las vistas en los controladores
+      const controladorAspirante = new Cl_cAspirante(vistaAspirante);
+      new Cl_cConcurso(vistaConcurso, controladorAspirante);
+    });
+  </script>
+</body>
+
+</html>

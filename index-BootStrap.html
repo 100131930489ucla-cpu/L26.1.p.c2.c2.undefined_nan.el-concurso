@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concurso - Gestión con Bootstrap</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div id="app-bootstrap" class="container mt-5">
+        <section id="concurso">
+            <h2>Concurso de Aspirantes</h2>
+            <button type="button" class="btn btn-primary" id="concurso_btNuevoAspirante">Nuevo Aspirante</button>
+            <hr>
+            <div class="alert alert-info">
+                <div>
+                    Puntaje Mayor: <span id="concurso_lblPuntajeMayor" class="fw-bold">0</span>
+                </div>
+                <div>
+                    Aspirante Contratado: <span id="concurso_lblAspiranteMayor" class="fw-bold">N/A</span>
+                </div>
+                <div>
+                     Total de Puntos SubTotal: <span id="concurso_lblSubTotal" class="fw-bold">N/A</span>
+                </div>
+                <div>
+                    Promedio de Puntos SubTotales: <span id="concurso_lblPromedioSubtotales" class="fw-bold">0.00</span>
+                </div>
+                <div>
+                    Promedio de Edades: <span id="concurso_lblPromedioEdades" class="fw-bold">0.00</span>
+                </div>
+                
+            </div>
+                <div class="card mt-3">
+                <div class="card-header bg-dark text-white">
+                 Listado de Registros
+                </div>
+             <div class="card-body" id="concurso_lblListado">
+                </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="modal fade" id="aspirante" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Procesar Aspirante</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Nombre:</label>
+                        <input type="text" class="form-control" id="aspirante_inNombre" placeholder="Nombre del aspirante">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Apellido:</label>
+                        <input type="text" class="form-control" id="aspirante_inApellido" placeholder="Apellido del aspirante">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Cédula:</label>
+                        <input type="number" class="form-control" id="aspirante_inCedula" placeholder="Ej: 25123456">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Sexo:</label>
+                        <input type="text" class="form-control" id="aspirante_inSexo" placeholder="M/F">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Fecha de Nacimiento:</label>
+                        <input type="date" class="form-control" id="aspirante_infechaNac">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Puntos Índice Académico (0-25):</label>
+                        <input type="number" class="form-control" id="aspirante_inpuntosIA" placeholder="Ej: 20">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Puntos Preparador (0-15):</label>
+                        <input type="number" class="form-control" id="aspirante_inpuntosPrep" placeholder="Ej: 10">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Puntos Diplomas (0-10):</label>
+                        <input type="number" class="form-control" id="aspirante_inPuntosDiplomas" placeholder="Ej: 5">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="aspirante_btCancelar">Cancelar</button>
+                    <button type="button" class="btn btn-primary" id="aspirante_btAceptar">Aceptar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module">
+        import Cl_cConcurso from "./dist/controllers/Cl_cConcurso.js";
+        import Cl_cAspirante from "./dist/controllers/Cl_cAspirante.js";
+        
+        import Cl_vConcursoBootStrap from "./dist/views/Cl_vConcursoBootStrap.js";
+        import Cl_vAspiranteBootStrap from "./dist/views/Cl_vAspiranteBootStrap.js";
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const vistaConcurso = new Cl_vConcursoBootStrap();
+            const vistaAspirante = new Cl_vAspiranteBootStrap();
+            // 2. Inyectamos las vistas en los controladores
+            const controladorAspirante = new Cl_cAspirante(vistaAspirante);
+            new Cl_cConcurso(vistaConcurso, controladorAspirante);
+        });
+    </script>
+</body>
+</html>
